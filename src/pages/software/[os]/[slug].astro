@@ -1,0 +1,238 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const all = await getCollection('software');
+  return all.map((entry) => ({
+    params: { os: entry.data.os, slug: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props as { entry: CollectionEntry<'software'> };
+const { Content } = await render(entry);
+const allApps = await getCollection('software');
+const related = allApps.filter(a => a.data.category === entry.data.category && a.id!== entry.id).slice(0,3);
+
+const title = `Download ${entry.data.title} Gratis - Berbagi Aplikasi`;
+const description = `${entry.data.title} versi ${entry.data.version}. Fitur unggulan, spesifikasi minimum, screenshot, dan link download.`;
+
+const softwareSchema = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": entry.data.title,
+  "operatingSystem": entry.data.os === 'windows'? 'Windows' : entry.data.os,
+  "applicationCategory": entry.data.category,
+  "inLanguage": "id-ID",
+  "softwareVersion": entry.data.version,
+  "fileSize": entry.data.size,
+  "datePublished": entry.data.date.toISOString(),
+  "dateModified": entry.data.date.toISOString(),
+  "description": description,
+  "image": entry.data.screenshots?.[0] || entry.data.icon,
+  "downloadUrl": `https://berbagiaplikasi.com/software/${entry.data.os}/${entry.id}`,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "IDR" },
+  "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.8", "bestRating": "5", "reviewCount": "127" }
+};
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://berbagiaplikasi.com/" },
+    { "@type": "ListItem", "position": 2, "name": entry.data.category, "item": `https://berbagiaplikasi.com/kategori/${entry.data.category.toLowerCase().replace(/\s+/g,'-')}` },
+    { "@type": "ListItem", "position": 3, "name": entry.data.title }
+  ]
+};
+---
+
+<BaseLayout title={title} description={description}>
+  <script type="application/ld+json" set:html={JSON.stringify(softwareSchema)} />
+  <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+
+  <div class="max-w-7xl mx-auto px-6 py-10 flex gap-10">
+    <!-- SIDEBAR KIRI - versi cantik -->
+    <aside class="w-64 hidden lg:block">
+      <div class="sticky top-24 space-y-5">
+        <div class="bg-zinc-900/70 backdrop-blur-xl rounded-3xl p-6 border border-zinc-800/50 shadow-2xl shadow-black/30">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="font-semibold text-sm uppercase tracking-widest text-zinc-500">Informasi File</h3>
+            <div class="flex items-center gap-1.5">
+              <span class="w-2 h-2 bg-emerald-500 rounded-full animate-pulse"></span>
+              <span class="text- text-emerald-400 font-bold">AMAN</span>
+            </div>
+          </div>
+          <div class="flex items-center gap-1.5 mb-5">
+            <span class="text-amber-400 text-sm leading-none">★★★★★</span>
+            <span class="text- text-zinc-500">4.8 • 127</span>
+          </div>
+          <ul class="space-y-3 text-sm text-zinc-300">
+            <li class="flex justify-between"><span class="text-zinc-500">Versi</span><span class="font-medium">{entry.data.version}</span></li>
+            <li class="flex justify-between"><span class="text-zinc-500">Ukuran</span><span class="font-medium">{entry.data.size}</span></li>
+            <li class="flex justify-between"><span class="text-zinc-500">Lisensi</span><span class="font-medium">{entry.data.license}</span></li>
+            <li class="flex justify-between"><span class="text-zinc-500">OS</span><span class="font-medium capitalize">{entry.data.os}</span></li>
+            <li class="flex justify-between gap-2">
+              <span class="text-zinc-500 shrink-0">File</span>
+              <span class="font-medium text-right truncate max-w-" title={entry.data.fileName}>{entry.data.fileName}</span>
+            </li>
+            <li class="flex justify-between"><span class="text-zinc-500">Update</span><span class="font-medium">{entry.data.date.toLocaleDateString('id-ID', {day:'numeric', month:'short', year:'numeric'})}</span></li>
+          </ul>
+        </div>
+        <div class="bg-zinc-900/50 backdrop-blur-xl border border-dashed border-zinc-800 rounded-3xl p-6 flex flex-col items-center justify-center">
+          <p class="text- uppercase tracking-widest text-zinc-600 mb-2">Iklan Bersponsor</p>
+          <div class="w-full aspect-[4/5] bg-zinc-800/30 rounded-2xl flex items-center justify-center text-zinc-600 text-xs">300x250</div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="flex-1 pb-24 lg:pb-0">
+      <nav class="flex text-xs text-zinc-500 mb-6 gap-2">
+        <a href="/" class="hover:text-blue-400 transition-colors">Home</a><span>/</span>
+        <a href={`/kategori/${entry.data.category.toLowerCase().replace(/\s+/g,'-')}`} class="hover:text-blue-400 transition-colors">{entry.data.category}</a><span>/</span>
+        <span class="text-zinc-300">{entry.data.title}</span>
+      </nav>
+
+      <div class="mb-10 flex gap-6 items-start">
+        <div class="w-28 h-28 bg-linear-to-br from-blue-600 via-indigo-600 to-purple-600 rounded-3xl shrink-0 flex items-center justify-center shadow-[0_20px_50px_-15px_rgba(59,130,246,0.4)] p-3.5 ring-1 ring-white/10">
+          <img src={entry.data.icon} alt={entry.data.title} width="112" height="112" class="w-full h-full object-contain drop-shadow-2xl" loading="eager" />
+        </div>
+        <div class="pt-1">
+          <h1 class="text-3xl md:text-4xl font-bold tracking-tight text-white">{entry.data.title} <span class="text-blue-500">Gratis</span></h1>
+          <p class="text-zinc-400 mt-2.5 text-">{entry.data.category} • v{entry.data.version} • {entry.data.size}</p>
+        </div>
+      </div>
+
+      <div class="mb-10 w-full bg-zinc-900/40 backdrop-blur-sm rounded-2xl border border-zinc-800/50 p-4 flex flex-col items-center justify-center">
+        <p class="text- uppercase tracking-widest text-zinc-600 mb-1">Iklan Bersponsor</p>
+        <div class="text-zinc-500 text-sm">728x90</div>
+      </div>
+
+      <section class="mb-14">
+        <h2 class="text- font-bold text-white mb-6 flex items-center gap-3">
+          <span class="w-8 h-8 rounded-xl bg-blue-600/15 border border-blue-500/20 flex items-center justify-center text-">📝</span>
+          Deskripsi Lengkap
+        </h2>
+        <div class="prose prose-invert max-w-none text-zinc-400 leading-relaxed [&_p]:my-5 [&_p]:leading-7 [&_p]:text-">
+          <Content />
+        </div>
+      </section>
+
+      {entry.data.screenshots?.[0] && (
+        <section class="mb-14">
+          <h2 class="text- font-bold text-white mb-6 flex items-center gap-3">
+            <span class="w-8 h-8 rounded-xl bg-violet-600/15 border border-violet-500/20 flex items-center justify-center text-">🖼️</span>
+            Tampilan Antarmuka
+          </h2>
+          <div class="group relative bg-zinc-900/60 backdrop-blur-xl rounded- p-2.5 border border-zinc-800/60 shadow-2xl">
+            <div class="overflow-hidden rounded-[1.4rem] ring-1 ring-white/5">
+              <img src={entry.data.screenshots[0]} alt={`${entry.data.title} interface`} class="w-full h-auto transition-transform duration-700 group-hover:scale-[1.03]" loading="lazy" />
+            </div>
+          </div>
+        </section>
+      )}
+
+      {entry.data.features && (
+        <section class="mb-14">
+          <h2 class="text- font-bold text-white mb-6 flex items-center gap-3">
+            <span class="w-8 h-8 rounded-xl bg-emerald-600/15 border border-emerald-500/20 flex items-center justify-center text-">✨</span>
+            Fitur Unggulan
+          </h2>
+          <div class="space-y-4">
+            {entry.data.features.map((f, i) => (
+              <div>
+                <div class="group bg-zinc-900/60 backdrop-blur-xl border border-zinc-800/60 p-6 rounded-3xl hover:border-zinc-700/80 hover:bg-zinc-900/80 transition-all">
+                  <h3 class="font-semibold text-white mb-2.5 flex items-center gap-2.5">
+                    <span class="text-blue-400">{['⚡','🎯','🚀'][i] || '✦'}</span>
+                    {f.title}
+                  </h3>
+                  <p class="text- text-zinc-500 leading-relaxed">{f.description}</p>
+                </div>
+                {i === 1 && (
+                  <div class="my-8 w-full bg-zinc-900/40 backdrop-blur-sm rounded-2xl border border-zinc-800/50 p-4 flex justify-center">
+                    <div class="text-center"><p class="text- uppercase tracking-widest text-zinc-600">Iklan</p><p class="text-zinc-500 text-sm mt-1">Native</p></div>
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {entry.data.requirements && (
+        <section class="mb-14">
+          <h2 class="text- font-bold text-white mb-6 flex items-center gap-3">
+            <span class="w-8 h-8 rounded-xl bg-amber-600/15 border border-amber-500/20 flex items-center justify-center text-">⚙️</span>
+            Persyaratan Sistem
+          </h2>
+          <div class="bg-zinc-900/60 backdrop-blur-xl border border-zinc-800/60 rounded-3xl overflow-hidden">
+            <table class="w-full text-">
+              <tbody class="divide-y divide-zinc-800/60">
+                {entry.data.requirements.map(r => (
+                  <tr class="hover:bg-zinc-800/30 transition-colors">
+                    <td class="px-6 py-4 font-medium text-zinc-300 w-1/3">{r.component}</td>
+                    <td class="px-6 py-4 text-zinc-500">{r.spec}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      )}
+
+      <div class="my-10 w-full bg-zinc-900/40 backdrop-blur-sm rounded-2xl border border-zinc-800/50 p-4 flex justify-center">
+        <div class="text-center"><p class="text- uppercase tracking-widest text-zinc-600">Iklan</p><p class="text-zinc-500 text-sm mt-1">468x60 Pre-Download</p></div>
+      </div>
+
+      <!-- DOWNLOAD HERO -->
+      <div class="mb-14">
+        <div class="relative overflow-hidden bg-linear-to-b from-zinc-900/90 to-zinc-900/60 backdrop-blur-2xl border border-zinc-800/70 rounded-[2.5rem] p-10 md:p-14 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.05)]">
+          <div class="absolute -top-32 -right-32 w-80 h-80 bg-blue-600/20 rounded-full blur-"></div>
+          <div class="absolute -bottom-32 -left-32 w-80 h-80 bg-violet-600/15 rounded-full blur-"></div>
+          <div class="relative text-center">
+            <h2 class="text- md:text- font-bold text-white mb-3 tracking-tight">Download Sekarang</h2>
+            <p class="text-zinc-500 text- mb-9">Langsung tanpa menunggu</p>
+            <div class="flex justify-center">
+              {entry.data.parts && entry.data.parts.length > 0? (
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 w-full max-w-xl">
+                  {entry.data.parts.map((part, idx) => (
+                    <a href={`/safelink?id=${entry.id}&part=${idx+1}`} class="group relative bg-zinc-800 hover:bg-zinc-700 text-white px-6 py-3.5 rounded-2xl font-semibold transition-all hover:-translate-y-0.5 border border-zinc-700/50 text-sm">
+                      Download Part {idx+1}
+                    </a>
+                  ))}
+                </div>
+              ) : (
+                <a href={`/safelink?id=${entry.id}`} class="group relative bg-linear-to-r from-blue-600 to-indigo-600 text-white px-12 py-4 rounded-2xl font-bold shadow-[0_15px_40px_-15px_rgba(59,130,246,0.5)] hover:shadow-[0_20px_50px_-15px_rgba(59,130,246,0.6)] hover:-translate-y-1 transition-all flex items-center gap-2.5">
+                  <svg class="w-5 h-5 transition-transform group-hover:translate-y-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                  Download
+                </a>
+              )}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {related.length > 0 && (
+        <section>
+          <h2 class="text- font-bold text-white mb-6 flex items-center gap-3">
+            <span class="w-8 h-8 rounded-xl bg-zinc-800 border border-zinc-700/50 flex items-center justify-center text-">🔗</span>
+            Software Serupa
+          </h2>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+            {related.map(r => (
+              <a href={`/software/${r.data.os}/${r.id}`} class="group bg-zinc-900/50 backdrop-blur-xl border border-zinc-800/60 p-4 rounded-2xl hover:bg-zinc-900 hover:border-zinc-700/80 hover:-translate-y-0.5 transition-all">
+                <div class="flex items-center gap-3.5">
+                  <img src={r.data.icon} alt={r.data.title} width="44" height="44" class="w-11 h-11 rounded-xl object-contain bg-zinc-800/80 p-1.5 ring-1 ring-white/5 group-hover:scale-105 transition-transform" />
+                  <div class="min-w-0 flex-1">
+                    <h3 class="font-medium text- text-zinc-200 truncate group-hover:text-white">{r.data.title}</h3>
+                    <p class="text- text-zinc-500 mt-0.5">v{r.data.version}</p>
+                  </div>
+                </div>
+              </a>
+            ))}
+          </div>
+        </section>
+      )}
+    </main>
+  </div>
+</BaseLayout>

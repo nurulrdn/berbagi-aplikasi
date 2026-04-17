@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+const title = "Kontak Kami - Berbagi Aplikasi";
+const description = "Hubungi tim Berbagi Aplikasi untuk laporan link, kerjasama, atau pertanyaan.";
+---
+<BaseLayout title={title} description={description}>
+  <div class="max-w-4xl mx-auto px-6 py-12">
+    <h1 class="text-4xl font-bold tracking-tight mb-3">Kontak <span class="text-blue-500">Kami</span></h1>
+    <p class="text-zinc-400 mb-10">Respon tercepat dalam 1x24 jam pada hari kerja.</p>
+
+    <div class="grid md:grid-cols-2 gap-6">
+      <div class="bg-zinc-900 border border-zinc-800 rounded-3xl p-8">
+        <h2 class="font-semibold text-lg mb-4">Email Support</h2>
+        <p class="text-zinc-400 text-sm mb-4">Untuk laporan link mati atau pertanyaan umum.</p>
+        <a href="mailto:support@berbagiaplikasi.com" class="text-blue-400 hover:underline">support@berbagiaplikasi.com</a>
+      </div>
+      <div class="bg-zinc-900 border border-zinc-800 rounded-3xl p-8">
+        <h2 class="font-semibold text-lg mb-4">Telegram</h2>
+        <p class="text-zinc-400 text-sm mb-4">Untuk update software terbaru.</p>
+        <a href="#" class="text-blue-400 hover:underline">@berbagiaplikasi</a>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

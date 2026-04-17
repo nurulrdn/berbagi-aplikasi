@@ -1,0 +1,132 @@
+---
+import '../styles/tailwind.css';
+
+interface Props {
+  title: string;
+  description: string;
+  image?: string;
+}
+
+const { title, description, image = "/og-default.jpg" } = Astro.props;
+const canonicalURL = new URL(Astro.url.pathname, "https://berbagiaplikasi.com/");
+const ogImage = new URL(image, "https://berbagiaplikasi.com/");
+const year = new Date().getFullYear();
+---
+
+<!doctype html>
+<html lang="id" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalURL} />
+    <meta name="robots" content="index, follow" />
+    
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:site_name" content="Berbagi Aplikasi" />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:locale" content="id_ID" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "Berbagi Aplikasi",
+        "url": "https://berbagiaplikasi.com/",
+        "potentialAction": {
+          "@type": "SearchAction",
+          "target": "https://berbagiaplikasi.com/search?q={search_term_string}",
+          "query-input": "required name=search_term_string"
+        }
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "Berbagi Aplikasi",
+        "url": "https://berbagiaplikasi.com/",
+        "logo": "https://berbagiaplikasi.com/og-default.jpg"
+      }
+    </script>
+    
+    <slot name="head-scripts" />
+  </head>
+  <body class="bg-zinc-950 text-zinc-100 min-h-screen font-sans">
+
+    <header class="border-b border-zinc-800 bg-zinc-900/80 backdrop-blur-md sticky top-0 z-50">
+      <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+        <a href="/" class="flex items-center gap-3">
+          <div class="w-10 h-10 bg-blue-600 rounded-xl flex items-center justify-center text-white text-2xl font-bold shadow-lg shadow-blue-600/20">BA</div>
+          <span class="text-2xl font-bold tracking-tight">Berbagi <span class="text-blue-500">Aplikasi</span></span>
+        </a>
+
+        <div class="flex-1 max-w-xl mx-8">
+          <form action="/search" method="GET" class="relative">
+            <input 
+              type="text" 
+              name="q"
+              placeholder="Cari software"
+              class="w-full bg-zinc-800 border border-zinc-700 rounded-2xl py-3 px-12 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all"
+            />
+            <span class="absolute left-4 top-3.5 text-zinc-500">🔍</span>
+          </form>
+        </div>
+
+        <nav class="hidden md:flex items-center gap-2">
+          <a href="/windows" class="px-4 py-2 bg-zinc-800 hover:bg-blue-600 rounded-xl transition-colors font-medium text-white">Windows</a>
+          <a href="/macos" class="px-4 py-2 hover:bg-zinc-800 rounded-xl transition-colors font-medium text-zinc-400 hover:text-white">macOS</a>
+          <a href="/linux" class="px-4 py-2 hover:bg-zinc-800 rounded-xl transition-colors font-medium text-zinc-400 hover:text-white">Linux</a>
+        </nav>
+      </div>
+    </header>
+
+    <slot />
+
+    <footer class="border-t border-zinc-800 bg-zinc-900/50 mt-20">
+      <div class="max-w-7xl mx-auto px-6 py-12">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-10 border-b border-zinc-800 pb-12">
+          <div class="col-span-2">
+            <div class="flex items-center gap-3 mb-6">
+              <div class="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center text-white font-bold">BA</div>
+              <span class="text-xl font-bold">Berbagi Aplikasi</span>
+            </div>
+            <p class="text-zinc-400 max-w-sm leading-relaxed">Platform download software PC dengan koleksi terkurasi. Kami memastikan setiap tautan berfungsi sesuai deskripsi melalui proses kurasi oleh tim editor.</p>
+          </div>
+          <div>
+            <h4 class="font-bold mb-6 text-white uppercase tracking-widest text-xs">Navigasi</h4>
+            <ul class="space-y-4 text-zinc-400 text-sm">
+              <li><a href="/tentang" class="hover:text-blue-400 transition-colors">Tentang Kami</a></li>
+              <li><a href="/dmca" class="hover:text-blue-400 transition-colors">DMCA Policy</a></li>
+              <li><a href="/kebijakan-privasi" class="hover:text-blue-400 transition-colors">Privacy Policy</a></li>
+              <li><a href="/kontak" class="hover:text-blue-400 transition-colors">Kontak Kami</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="font-bold mb-6 text-white uppercase tracking-widest text-xs">Ikuti Kami</h4>
+            <div class="flex gap-4">
+              <a href="#" class="w-10 h-10 bg-zinc-800 rounded-full flex items-center justify-center hover:bg-blue-600 transition-all font-bold">T</a>
+              <a href="#" class="w-10 h-10 bg-zinc-800 rounded-full flex items-center justify-center hover:bg-blue-600 transition-all font-bold">I</a>
+              <a href="#" class="w-10 h-10 bg-zinc-800 rounded-full flex items-center justify-center hover:bg-blue-600 transition-all font-bold">F</a>
+            </div>
+            <p class="mt-6 text-xs text-zinc-500">Lapor link mati? Hubungi tim support kami.</p>
+          </div>
+        </div>
+        <div class="mt-8 text-center text-zinc-500 text-xs">
+          <p>&copy; {year} Berbagi Aplikasi - Spesialis Software PC Indonesia.</p>
+        </div>
+      </div>
+    </footer>
+
+  </body>
+</html>

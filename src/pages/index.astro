@@ -1,0 +1,177 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const title = "Berbagi Aplikasi - Download Software PC Gratis Terkurasi";
+const description = "Pusat download software PC Windows, Mac, dan Linux. Koleksi aplikasi produktivitas, multimedia, dan utility yang terkurasi.";
+const lastMod = new Date().toISOString();
+---
+
+<BaseLayout title={title} description={description}>
+  <Fragment slot="head-scripts">
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        "name": "Download Software PC Gratis",
+        "description": "Koleksi software Windows, Mac, dan Linux terbaru yang terkurasi.",
+        "url": "https://berbagiaplikasi.com/",
+        "dateModified": "{lastMod}",
+        "isPartOf": { "@type": "WebSite", "name": "Berbagi Aplikasi", "url": "https://berbagiaplikasi.com/" }
+      }
+    </script>
+  </Fragment>
+
+  <div class="max-w-7xl mx-auto px-6 py-10 flex gap-10">
+
+    <aside class="w-64 hidden lg:block">
+      <div class="sticky top-24 space-y-6">
+        <div class="bg-zinc-900/70 backdrop-blur-xl rounded-3xl p-6 border border-zinc-800/50 shadow-xl shadow-black/20">
+          <h3 class="font-semibold text-sm uppercase tracking-widest mb-5 text-zinc-500">Kategori</h3>
+          <ul class="space-y-4 text-zinc-300">
+            <li><a href="/software/windows/utility" class="flex items-center gap-3 hover:text-blue-400 transition-colors"><span>🛠️</span> Utility & Tools</a></li>
+            <li><a href="/software/windows/multimedia" class="flex items-center gap-3 hover:text-blue-400 transition-colors"><span>📸</span> Multimedia</a></li>
+            <li><a href="/software/windows/keamanan" class="flex items-center gap-3 hover:text-blue-400 transition-colors"><span>🛡️</span> Keamanan</a></li>
+            <li><a href="/software/windows/browser" class="flex items-center gap-3 hover:text-blue-400 transition-colors"><span>🌐</span> Browser</a></li>
+            <li><a href="/software/windows/office" class="flex items-center gap-3 hover:text-blue-400 transition-colors"><span>💼</span> Office</a></li>
+          </ul>
+        </div>
+        <div class="bg-zinc-900/50 backdrop-blur-xl border border-zinc-800/60 rounded-3xl p-6 flex flex-col items-center justify-center text-center shadow-xl">
+          <div class="w-full aspect-square bg-zinc-800/30 rounded-2xl flex items-center justify-center ring-1 ring-white/5">
+            <div>
+              <p class="text- uppercase tracking-widest text-zinc-600 mb-1">Iklan Bersponsor</p>
+              <p class="text-xs text-zinc-500 italic px-4">Adsterra 300x250</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="flex-1 pb-24 lg:pb-0">
+      <div class="mb-8">
+        <h1 class="text-3xl md:text-4xl font-bold tracking-tight">Download Software PC <span class="text-blue-500">Gratis</span></h1>
+        <p class="text-zinc-400 mt-2 max-w-2xl text-sm">Platform untuk Windows, Mac, dan Linux dengan koleksi terkurasi dan pembaruan berkala.</p>
+      </div>
+
+      <div class="mb-8 w-full bg-zinc-900/40 backdrop-blur-sm rounded-2xl border border-zinc-800/50 p-4 flex flex-col items-center justify-center">
+        <p class="text- uppercase tracking-widest text-zinc-600 mb-1">Iklan Bersponsor</p>
+        <div class="text-zinc-500 text-sm italic">Adsterra 728x90</div>
+      </div>
+
+      <section class="mb-12">
+        <h2 class="text-sm font-bold text-zinc-500 uppercase tracking-[0.2em] mb-6 flex items-center gap-2">
+          <span class="w-2 h-2 bg-blue-500 rounded-full animate-pulse"></span>
+          Populer Minggu Ini
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <a href="/software/windows/internet-download-manager" class="bg-zinc-900/60 backdrop-blur-xl border border-zinc-800/60 p-4 rounded-2xl hover:border-blue-500/50 hover:bg-zinc-900/80 hover:-translate-y-0.5 transition-all group shadow-lg shadow-black/20">
+            <div class="flex items-center gap-4">
+              <img src="/icons/idm.webp" alt="Download Internet Download Manager" width="48" height="48" loading="lazy" class="w-12 h-12 rounded-xl object-contain bg-blue-600/20 p-1.5 group-hover:scale-110 transition-transform ring-1 ring-blue-500/20" />
+              <div class="min-w-0">
+                <h3 class="font-bold text-sm text-white truncate">Internet Download Manager</h3>
+                <p class="text-xs text-zinc-500 mt-0.5">v6.42 Build 11</p>
+              </div>
+            </div>
+          </a>
+          <a href="/software/windows/winrar" class="bg-zinc-900/60 backdrop-blur-xl border border-zinc-800/60 p-4 rounded-2xl hover:border-blue-500/50 hover:bg-zinc-900/80 hover:-translate-y-0.5 transition-all group shadow-lg shadow-black/20">
+            <div class="flex items-center gap-4">
+              <img src="/icons/winrar.webp" alt="Download WinRAR Full Version" width="48" height="48" loading="lazy" class="w-12 h-12 rounded-xl object-contain bg-purple-600/20 p-1.5 group-hover:scale-110 transition-transform ring-1 ring-purple-500/20" />
+              <div class="min-w-0">
+                <h3 class="font-bold text-sm text-white truncate">WinRAR Full Version</h3>
+                <p class="text-xs text-zinc-500 mt-0.5">v7.01 Stable</p>
+              </div>
+            </div>
+          </a>
+          <a href="/software/windows/eset-endpoint-security" class="bg-zinc-900/60 backdrop-blur-xl border border-zinc-800/60 p-4 rounded-2xl hover:border-blue-500/50 hover:bg-zinc-900/80 hover:-translate-y-0.5 transition-all group shadow-lg shadow-black/20">
+            <div class="flex items-center gap-4">
+              <img src="/icons/eset.webp" alt="Download ESET Endpoint Security" width="48" height="48" loading="lazy" class="w-12 h-12 rounded-xl object-contain bg-emerald-600/20 p-1.5 group-hover:scale-110 transition-transform ring-1 ring-emerald-500/20" />
+              <div class="min-w-0">
+                <h3 class="font-bold text-sm text-white truncate">ESET Endpoint Security</h3>
+                <p class="text-xs text-zinc-500 mt-0.5">v11.0</p>
+              </div>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <div class="mb-8 lg:hidden w-full bg-zinc-900/40 backdrop-blur-sm rounded-2xl border border-zinc-800/50 p-4 flex flex-col items-center justify-center">
+        <p class="text- uppercase tracking-widest text-zinc-600 mb-1">Iklan Bersponsor</p>
+        <div class="text-zinc-500 text-sm italic">Adsterra 300x100</div>
+      </div>
+
+      <div class="flex items-center justify-between mb-8">
+        <h2 class="text-3xl font-bold">Software <span class="text-blue-500">Terbaru</span></h2>
+      </div>
+
+      <div class="grid gap-6">
+        <!-- PERBAIKAN: tag div ditutup dengan benar -->
+        <article class="bg-zinc-900/60 backdrop-blur-xl border border-zinc-800/60 rounded-3xl p-5 md:p-6 flex gap-6 hover:border-blue-500/40 hover:bg-zinc-900/80 transition-all group shadow-xl shadow-black/20">
+          <div class="w-28 h-28 bg-linear-to-br from-blue-600 to-purple-600 rounded-2xl shrink-0 flex items-center justify-center shadow-[0_20px_40px_-15px_rgba(59,130,246,0.3)] group-hover:scale-105 transition-transform p-3 ring-1 ring-white/10">
+            <img src="/icons/windows11.webp" alt="Windows 11 Pro 23H2" width="112" height="112" loading="lazy" class="w-full h-full object-contain" />
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="flex justify-between items-start gap-4">
+              <div class="min-w-0">
+                <h3 class="font-semibold text-2xl group-hover:text-blue-400 transition-colors text-white truncate">Windows 11 Pro 23H2</h3>
+                <p class="text-zinc-400 mt-1">Sistem Operasi • 5.2 GB</p>
+              </div>
+              <div class="shrink-0">
+                <span class="text-zinc-500 text-xs">12 Mar</span>
+              </div>
+            </div>
+            <p class="text-sm text-zinc-500 mt-3 leading-relaxed">Download ISO Windows 11 Pro versi terbaru 23H2 original. Fitur keamanan lengkap dan performa maksimal.</p>
+            <div class="flex gap-3 mt-6">
+              <a href="/safelink?id=windows-11-pro" class="bg-white text-zinc-900 px-10 py-3 rounded-2xl font-bold hover:bg-blue-600 hover:text-white transition-all text-center shadow-lg hover:shadow-blue-600/20">Lihat Detail & Download</a>
+            </div>
+          </div>
+        </article>
+
+        <div class="bg-zinc-900/30 backdrop-blur-sm border border-dashed border-zinc-800/60 rounded-3xl p-5 flex gap-6 items-center justify-center min-h-40">
+          <div class="text-center w-full">
+            <p class="text- uppercase tracking-widest text-zinc-600 mb-1">Iklan Bersponsor</p>
+            <p class="text-xs text-zinc-500 italic">Adsterra Native</p>
+          </div>
+        </div>
+
+        <article class="bg-zinc-900/60 backdrop-blur-xl border border-zinc-800/60 rounded-3xl p-5 md:p-6 flex gap-6 hover:border-blue-500/40 hover:bg-zinc-900/80 transition-all group shadow-xl shadow-black/20">
+          <div class="w-28 h-28 bg-linear-to-br from-green-500 to-teal-600 rounded-2xl shrink-0 flex items-center justify-center shadow-[0_20px_40px_-15px_rgba(16,185,129,0.3)] group-hover:scale-105 transition-transform p-3 ring-1 ring-white/10">
+            <img src="/icons/photoshop.webp" alt="Adobe Photoshop 2026" width="112" height="112" loading="lazy" class="w-full h-full object-contain" />
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="flex justify-between items-start gap-4">
+              <div class="min-w-0">
+                <h3 class="font-semibold text-2xl group-hover:text-blue-400 transition-colors text-white truncate">Adobe Photoshop 2026</h3>
+                <p class="text-zinc-400 mt-1">Multimedia • 4.8 GB</p>
+              </div>
+              <div class="shrink-0">
+                <span class="text-zinc-500 text-xs">10 Apr</span>
+              </div>
+            </div>
+            <p class="text-sm text-zinc-500 mt-3 leading-relaxed">Software desain grafis terbaik untuk pengeditan foto profesional dengan fitur AI terbaru.</p>
+            <div class="flex gap-3 mt-6">
+              <a href="/safelink?id=photoshop-2026" class="bg-white text-zinc-900 px-10 py-3 rounded-2xl font-bold hover:bg-blue-600 hover:text-white transition-all text-center shadow-lg hover:shadow-blue-600/20">Lihat Detail & Download</a>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <nav class="flex justify-center items-center gap-4 mt-12">
+        <a href="/page/1" class="px-6 py-3 border border-zinc-700/60 hover:border-zinc-600 hover:bg-zinc-800/50 rounded-2xl text-sm font-medium transition-colors backdrop-blur-sm">Previous</a>
+        <div class="flex gap-2 text-sm font-bold">
+          <a href="/page/1" class="w-10 h-10 flex items-center justify-center bg-blue-600 text-white rounded-xl shadow-lg shadow-blue-600/20 ring-1 ring-blue-500/30">1</a>
+          <a href="/page/2" class="w-10 h-10 flex items-center justify-center hover:bg-zinc-800/80 border border-zinc-800/60 rounded-xl transition-colors backdrop-blur-sm">2</a>
+          <a href="/page/3" class="w-10 h-10 flex items-center justify-center hover:bg-zinc-800/80 border border-zinc-800/60 rounded-xl transition-colors backdrop-blur-sm">3</a>
+        </div>
+        <a href="/page/2" class="px-6 py-3 border border-zinc-700/60 hover:border-zinc-600 hover:bg-zinc-800/50 rounded-2xl text-sm font-medium transition-colors backdrop-blur-sm">Next</a>
+      </nav>
+
+      <section class="mt-20 p-8 md:p-10 bg-zinc-900/40 backdrop-blur-xl rounded-3xl border border-zinc-800/50 shadow-2xl shadow-black/20">
+        <h2 class="text-xl font-bold mb-4 text-zinc-200">Direktori Download Software PC Terkurasi</h2>
+        <div class="space-y-4 text-sm text-zinc-500 leading-relaxed">
+          <p>Berbagi Aplikasi hadir sebagai direktori software PC yang berfokus pada keteraturan informasi. Kami mengumpulkan aplikasi untuk Windows, macOS, dan Linux dalam satu tempat, mulai dari versi terbaru hingga rilis lawas yang masih banyak dicari untuk kompatibilitas perangkat lama. Setiap entri ditulis manual oleh editor, bukan hasil scrape otomatis, sehingga deskripsi, ukuran file, dan persyaratan sistem selalu sesuai dengan sumber aslinya.</p>
+          <p>Proses kurasi kami berjalan dalam tiga tahap. Pertama, verifikasi tautan resmi dari developer atau mirror terpercaya yang diizinkan. Kedua, pengujian pada lingkungan yang sesuai dengan sistem operasi target untuk memastikan file berjalan dan sesuai deskripsi, termasuk untuk software versi lama yang sering bermasalah di sistem baru. Ketiga, dokumentasi perubahan versi agar pengguna tahu apa yang baru tanpa harus membaca changelog panjang.</p>
+          <p>Untuk mempercepat pencarian, kami membangun struktur silo berdasarkan kategori: Utility, Multimedia, Keamanan, Browser, dan Office. Navigasi ini membuat Anda menemukan software dalam hitungan detik. Kami memperbarui daftar secara berkala dan menjaga independensi editorial. Kami tidak berafiliasi dengan vendor manapun, dan pendapatan situs berasal dari iklan display yang ditampilkan secara jelas sebagai Iklan Bersponsor.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+</BaseLayout>

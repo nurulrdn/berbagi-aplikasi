@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+const title = "Tentang Kami - Berbagi Aplikasi";
+const description = "Mengenal tim dan proses kurasi di balik Berbagi Aplikasi, platform download software PC untuk Windows, Mac, dan Linux.";
+---
+<BaseLayout title={title} description={description}>
+  <div class="max-w-4xl mx-auto px-6 py-12">
+    <div class="mb-10">
+      <h1 class="text-4xl font-bold tracking-tight">Tentang <span class="text-blue-500">Berbagi Aplikasi</span></h1>
+      <p class="text-zinc-400 mt-3">Dibangun untuk menyederhanakan pencarian software PC.</p>
+    </div>
+
+    <div class="bg-zinc-900 border border-zinc-800 rounded-3xl p-8 space-y-6 text-zinc-300 leading-relaxed">
+      <p>Berbagi Aplikasi adalah direktori software yang dikelola secara manual. Kami tidak mengembangkan software yang tercantum, kami fokus pada satu hal: menyajikan informasi yang akurat, link unduh yang berfungsi, dan struktur kategori yang rapi.</p>
+      
+      <h2 class="text-xl font-semibold text-white pt-4">Proses Kurasi Kami</h2>
+      <p>Setiap pengajuan melalui tiga tahap: (1) Verifikasi sumber resmi dari developer, (2) Pengujian di lingkungan yang sesuai dengan sistem operasi target untuk memastikan file berfungsi sesuai deskripsi, (3) Dokumentasi versi dan perubahan. Metode ini berlaku untuk software Windows, macOS, maupun Linux, termasuk versi lawas.</p>
+
+      <h2 class="text-xl font-semibold text-white pt-4">Independensi</h2>
+      <p>Kami bukan bagian dari Microsoft, Adobe, atau developer lainnya. Penyebutan merek adalah untuk tujuan identifikasi. Pendapatan situs berasal dari iklan display untuk menjaga server tetap berjalan, bukan dari penjualan software.</p>
+    </div>
+  </div>
+</BaseLayout>
